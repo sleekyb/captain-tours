@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Captain GO - Admin Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="additional-styles.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-bus"></i>
+                <span>Captain GO</span>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="bookings">
+                <i class="fas fa-ticket-alt"></i>
+                <span>Bookings</span>
+            </a>
+            <a href="#" class="nav-item" data-page="routes">
+                <i class="fas fa-route"></i>
+                <span>Routes</span>
+            </a>
+            <a href="#" class="nav-item" data-page="buses">
+                <i class="fas fa-bus"></i>
+                <span>Fleet</span>
+            </a>
+            <a href="#" class="nav-item" data-page="customers">
+                <i class="fas fa-users"></i>
+                <span>Customers</span>
+            </a>
+            <a href="#" class="nav-item" data-page="revenue">
+                <i class="fas fa-money-bill-wave"></i>
+                <span>Revenue</span>
+            </a>
+            <a href="#" class="nav-item" data-page="analytics">
+                <i class="fas fa-chart-bar"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="#" class="nav-item" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <div class="user-name">Admin User</div>
+                    <div class="user-role">Administrator</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="sidebar-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title">Dashboard Overview</h1>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="header-actions">
+                    <button class="action-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="action-btn">
+                        <i class="fas fa-envelope"></i>
+                        <span class="badge">7</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="content" id="dashboard-content">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon revenue">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">MK 5,395,700</div>
+                        <div class="stat-label">Total Revenue</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+12.5% from last month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon bookings">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">1,247</div>
+                        <div class="stat-label">Active Bookings</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+8.2% from last week</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon customers">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">3,842</div>
+                        <div class="stat-label">Total Customers</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+15.3% from last month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon occupancy">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">87.5%</div>
+                        <div class="stat-label">Avg Occupancy</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+3.1% from last week</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="chart-card large">
+                    <div class="chart-header">
+                        <h3>Revenue Trends</h3>
+                        <div class="chart-controls">
+                            <select class="chart-filter">
+                                <option>Last 7 days</option>
+                                <option>Last 30 days</option>
+                                <option>Last 3 months</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Popular Routes</h3>
+                    </div>
+                    <div class="route-stats">
+                        <div class="route-item">
+                            <div class="route-info">
+                                <span class="route-name">Lilongwe → Blantyre</span>
+                                <span class="route-bookings">342 bookings</span>
+                            </div>
+                            <div class="route-progress">
+                                <div class="progress-bar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="route-item">
+                            <div class="route-info">
+                                <span class="route-name">Blantyre → Lilongwe</span>
+                                <span class="route-bookings">298 bookings</span>
+                            </div>
+                            <div class="route-progress">
+                                <div class="progress-bar" style="width: 72%"></div>
+                            </div>
+                        </div>
+                        <div class="route-item">
+                            <div class="route-info">
+                                <span class="route-name">Lilongwe → Mzuzu</span>
+                                <span class="route-bookings">187 bookings</span>
+                            </div>
+                            <div class="route-progress">
+                                <div class="progress-bar" style="width: 45%"></div>
+                            </div>
+                        </div>
+                        <div class="route-item">
+                            <div class="route-info">
+                                <span class="route-name">Mzuzu → Lilongwe</span>
+                                <span class="route-bookings">156 bookings</span>
+                            </div>
+                            <div class="route-progress">
+                                <div class="progress-bar" style="width: 38%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity & Fleet Status -->
+            <div class="bottom-section">
+                <div class="activity-card">
+                    <div class="card-header">
+                        <h3>Recent Bookings</h3>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-ticket-alt"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">New booking from John Banda</div>
+                                <div class="activity-details">Lilongwe → Blantyre • Seat S24 • MK 40,000</div>
+                                <div class="activity-time">2 minutes ago</div>
+                            </div>
+                            <div class="activity-status confirmed">Confirmed</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-ticket-alt"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">Booking cancelled by Mary Phiri</div>
+                                <div class="activity-details">Blantyre → Mzuzu • Seats S12, S13 • MK 130,000</div>
+                                <div class="activity-time">15 minutes ago</div>
+                            </div>
+                            <div class="activity-status cancelled">Cancelled</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-ticket-alt"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">Payment received from Peter Mwale</div>
+                                <div class="activity-details">Mzuzu → Lilongwe • Seat S08 • MK 40,000</div>
+                                <div class="activity-time">32 minutes ago</div>
+                            </div>
+                            <div class="activity-status paid">Paid</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fleet-card">
+                    <div class="card-header">
+                        <h3>Fleet Status</h3>
+                        <div class="fleet-summary">12 Active Buses</div>
+                    </div>
+                    <div class="fleet-grid">
+                        <div class="fleet-item active">
+                            <div class="bus-icon">
+                                <i class="fas fa-bus"></i>
+                            </div>
+                            <div class="bus-info">
+                                <div class="bus-id">CG-001</div>
+                                <div class="bus-route">Lilongwe → Blantyre</div>
+                                <div class="bus-status">En Route</div>
+                            </div>
+                            <div class="occupancy-indicator">
+                                <div class="occupancy-bar" style="width: 78%"></div>
+                                <span>47/60</span>
+                            </div>
+                        </div>
+                        <div class="fleet-item active">
+                            <div class="bus-icon">
+                                <i class="fas fa-bus"></i>
+                            </div>
+                            <div class="bus-info">
+                                <div class="bus-id">CG-002</div>
+                                <div class="bus-route">Blantyre → Lilongwe</div>
+                                <div class="bus-status">Boarding</div>
+                            </div>
+                            <div class="occupancy-indicator">
+                                <div class="occupancy-bar" style="width: 92%"></div>
+                                <span>55/60</span>
+                            </div>
+                        </div>
+                        <div class="fleet-item maintenance">
+                            <div class="bus-icon">
+                                <i class="fas fa-bus"></i>
+                            </div>
+                            <div class="bus-info">
+                                <div class="bus-id">CG-003</div>
+                                <div class="bus-route">Maintenance</div>
+                                <div class="bus-status">Service</div>
+                            </div>
+                            <div class="occupancy-indicator">
+                                <div class="occupancy-bar" style="width: 0%"></div>
+                                <span>0/60</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="pages.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
