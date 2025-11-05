@@ -1,0 +1,135 @@
+/* Navigation Enhancements */
+
+/* Page transition animations */
+.content {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.content.loading {
+    opacity: 0.7;
+    transform: translateY(10px);
+    pointer-events: none;
+}
+
+/* Enhanced active state for navigation */
+.nav-item.active {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border-left-color: white;
+    font-weight: 600;
+    transform: translateX(4px);
+}
+
+.nav-item.active::before {
+    content: '';
+    position: absolute;
+    left: -3px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 60%;
+    background: white;
+    border-radius: 0 2px 2px 0;
+}
+
+/* Hover effects for non-active items */
+.nav-item:not(.active):hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-left-color: rgba(255, 255, 255, 0.3);
+    transform: translateX(2px);
+}
+
+/* Loading indicator */
+.loading-indicator {
+    position: fixed;
+    top: 0;
+    left: 280px;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+    z-index: 1000;
+}
+
+.loading-indicator.show {
+    animation: loadingProgress 0.3s ease forwards;
+}
+
+@keyframes loadingProgress {
+    0% {
+        transform: scaleX(0);
+    }
+    100% {
+        transform: scaleX(1);
+    }
+}
+
+/* Page breadcrumb */
+.page-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.breadcrumb-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.breadcrumb-separator {
+    color: #cbd5e1;
+}
+
+.breadcrumb-current {
+    color: #22c55e;
+    font-weight: 600;
+}
+
+/* Smooth transitions for all interactive elements */
+.btn, .action-btn, .filter-select, .filter-date {
+    transition: all 0.2s ease;
+}
+
+/* Enhanced focus states */
+.btn:focus, .action-btn:focus, .filter-select:focus, .filter-date:focus {
+    outline: 2px solid #22c55e;
+    outline-offset: 2px;
+}
+
+/* Page enter animation */
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-enter {
+    animation: pageEnter 0.4s ease-out;
+}
+
+/* Responsive navigation improvements */
+@media (max-width: 768px) {
+    .loading-indicator {
+        left: 0;
+    }
+    
+    .nav-item.active {
+        transform: none;
+    }
+    
+    .nav-item:not(.active):hover {
+        transform: none;
+    }
+}

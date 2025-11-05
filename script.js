@@ -1,5 +1,13 @@
 // Dashboard JavaScript
+let originalDashboardContent = '';
+
 document.addEventListener('DOMContentLoaded', function() {
+    // Store original dashboard content
+    const contentContainer = document.querySelector('.content');
+    if (contentContainer) {
+        originalDashboardContent = contentContainer.innerHTML;
+    }
+    
     // Initialize the dashboard
     initializeDashboard();
     initializeCharts();
@@ -119,6 +127,11 @@ function setupEventListeners() {
         item.addEventListener('click', function(e) {
             e.preventDefault();
             
+            // Don't reload if already on the same page
+            if (this.classList.contains('active')) {
+                return;
+            }
+            
             // Remove active class from all items
             navItems.forEach(nav => nav.classList.remove('active'));
             
@@ -197,14 +210,32 @@ function updatePageTitle(pageName) {
 
 function loadPageContent(pageName) {
     const contentContainer = document.querySelector('.content');
+    const loadingIndicator = document.getElementById('loadingIndicator');
     
     // Show loading state
     contentContainer.classList.add('loading');
+    if (loadingIndicator) {
+        loadingIndicator.classList.add('show');
+    }
     
     setTimeout(() => {
         if (pageName === 'dashboard') {
-            // Keep existing dashboard content
+            // Restore original dashboard content
+            contentContainer.innerHTML = originalDashboardContent;
             contentContainer.classList.remove('loading');
+            
+            // Re-initialize dashboard components
+            initializeCharts();
+            updateOccupancyBars();
+            
+            // Hide loading indicator
+            if (loadingIndicator) {
+                loadingIndicator.classList.remove('show');
+            }
+            
+            // Add page enter animation
+            contentContainer.classList.add('page-enter');
+            cleanupAnimationClasses();
             return;
         }
         
@@ -215,8 +246,20 @@ function loadPageContent(pageName) {
             // Initialize page-specific animations
             window.PageSystem.initializePageAnimations();
             
+            // Add breadcrumb
+            addBreadcrumb(pageName);
+            
             // Remove loading state
             contentContainer.classList.remove('loading');
+            
+            // Hide loading indicator
+            if (loadingIndicator) {
+                loadingIndicator.classList.remove('show');
+            }
+            
+            // Add page enter animation
+            contentContainer.classList.add('page-enter');
+            cleanupAnimationClasses();
             
             // Initialize interactive elements
             initializePageInteractions(pageName);
@@ -237,7 +280,20 @@ function loadPageContent(pageName) {
                     <p>This feature is currently being developed and will be available soon.</p>
                 </div>
             `;
+            
+            // Add breadcrumb
+            addBreadcrumb(pageName);
+            
             contentContainer.classList.remove('loading');
+            
+            // Hide loading indicator
+            if (loadingIndicator) {
+                loadingIndicator.classList.remove('show');
+            }
+            
+            // Add page enter animation
+            contentContainer.classList.add('page-enter');
+            cleanupAnimationClasses();
         }
     }, 300); // Simulate loading time
 }
@@ -349,6 +405,53 @@ function showRouteDetails(card) {
 function showBusDetails(card) {
     const busId = card.querySelector('.bus-id').textContent;
     showNotification(`Viewing details for ${busId}`, 'info');
+}
+
+function addBreadcrumb(pageName) {
+    const pageHeaders = document.querySelectorAll('.page-header');
+    if (pageHeaders.length === 0) return;
+    
+    const pageNames = {
+        'dashboard': 'Dashboard',
+        'bookings': 'Bookings',
+        'routes': 'Routes',
+        'buses': 'Fleet',
+        'customers': 'Customers',
+        'revenue': 'Revenue',
+        'analytics': 'Analytics',
+        'settings': 'Settings'
+    };
+    
+    const breadcrumb = document.createElement('div');
+    breadcrumb.className = 'page-breadcrumb';
+    breadcrumb.innerHTML = `
+        <div class="breadcrumb-item">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+        </div>
+        ${pageName !== 'dashboard' ? `
+            <div class="breadcrumb-separator">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="breadcrumb-item breadcrumb-current">
+                <span>${pageNames[pageName] || pageName}</span>
+            </div>
+        ` : ''}
+    `;
+    
+    // Insert breadcrumb before page header
+    const firstHeader = pageHeaders[0];
+    firstHeader.parentNode.insertBefore(breadcrumb, firstHeader);
+}
+
+function cleanupAnimationClasses() {
+    // Remove animation classes after animation completes
+    const content = document.querySelector('.content');
+    if (content) {
+        setTimeout(() => {
+            content.classList.remove('page-enter');
+        }, 400);
+    }
 }
 
 function showNotification(message, type = 'info') {

@@ -357,6 +357,344 @@ const pageContent = {
                 </div>
             </div>
         </div>
+    `,
+
+    customers: `
+        <div class="page-header">
+            <div class="header-content">
+                <h2>Customer Management</h2>
+                <p>Manage customer accounts and profiles</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary">
+                    <i class="fas fa-download"></i>
+                    Export
+                </button>
+                <button class="btn btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Add Customer
+                </button>
+            </div>
+        </div>
+
+        <div class="customer-stats">
+            <div class="customer-stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-number">3,842</div>
+                    <div class="stat-label">Total Customers</div>
+                </div>
+            </div>
+            <div class="customer-stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-number">127</div>
+                    <div class="stat-label">New This Month</div>
+                </div>
+            </div>
+            <div class="customer-stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-number">1,245</div>
+                    <div class="stat-label">VIP Customers</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="customer-table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Phone</th>
+                        <th>Total Bookings</th>
+                        <th>Total Spent</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="table-row">
+                        <td>
+                            <div class="customer-profile">
+                                <div class="customer-avatar">JB</div>
+                                <div class="customer-details">
+                                    <div class="customer-name">John Banda</div>
+                                    <div class="customer-email">john.banda@email.com</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>+265 991 234 567</td>
+                        <td>24</td>
+                        <td>MK 960,000</td>
+                        <td><span class="status vip">VIP</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="table-row">
+                        <td>
+                            <div class="customer-profile">
+                                <div class="customer-avatar">MP</div>
+                                <div class="customer-details">
+                                    <div class="customer-name">Mary Phiri</div>
+                                    <div class="customer-email">mary.phiri@email.com</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>+265 888 765 432</td>
+                        <td>8</td>
+                        <td>MK 320,000</td>
+                        <td><span class="status regular">Regular</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    `,
+
+    revenue: `
+        <div class="page-header">
+            <div class="header-content">
+                <h2>Revenue Analytics</h2>
+                <p>Track financial performance and revenue trends</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary">
+                    <i class="fas fa-calendar"></i>
+                    Date Range
+                </button>
+                <button class="btn btn-primary">
+                    <i class="fas fa-download"></i>
+                    Export Report
+                </button>
+            </div>
+        </div>
+
+        <div class="revenue-overview">
+            <div class="revenue-card">
+                <div class="revenue-header">
+                    <h3>Total Revenue</h3>
+                    <div class="revenue-period">This Month</div>
+                </div>
+                <div class="revenue-amount">MK 5,395,700</div>
+                <div class="revenue-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    +12.5% from last month
+                </div>
+            </div>
+            <div class="revenue-card">
+                <div class="revenue-header">
+                    <h3>Average Booking Value</h3>
+                    <div class="revenue-period">This Month</div>
+                </div>
+                <div class="revenue-amount">MK 43,250</div>
+                <div class="revenue-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    +5.2% from last month
+                </div>
+            </div>
+        </div>
+
+        <div class="revenue-chart-container">
+            <div class="chart-header">
+                <h3>Revenue Breakdown by Route</h3>
+            </div>
+            <div class="route-revenue-grid">
+                <div class="route-revenue-item">
+                    <div class="route-name">Lilongwe → Blantyre</div>
+                    <div class="route-revenue">MK 2,180,000</div>
+                    <div class="route-percentage">40.4%</div>
+                </div>
+                <div class="route-revenue-item">
+                    <div class="route-name">Blantyre → Lilongwe</div>
+                    <div class="route-revenue">MK 1,920,000</div>
+                    <div class="route-percentage">35.6%</div>
+                </div>
+                <div class="route-revenue-item">
+                    <div class="route-name">Lilongwe → Mzuzu</div>
+                    <div class="route-revenue">MK 748,000</div>
+                    <div class="route-percentage">13.9%</div>
+                </div>
+                <div class="route-revenue-item">
+                    <div class="route-name">Mzuzu → Lilongwe</div>
+                    <div class="route-revenue">MK 547,700</div>
+                    <div class="route-percentage">10.1%</div>
+                </div>
+            </div>
+        </div>
+    `,
+
+    analytics: `
+        <div class="page-header">
+            <div class="header-content">
+                <h2>Business Analytics</h2>
+                <p>Comprehensive insights and performance metrics</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary">
+                    <i class="fas fa-filter"></i>
+                    Filters
+                </button>
+                <button class="btn btn-primary">
+                    <i class="fas fa-chart-line"></i>
+                    Generate Report
+                </button>
+            </div>
+        </div>
+
+        <div class="analytics-grid">
+            <div class="analytics-card">
+                <div class="analytics-header">
+                    <h3>Peak Hours</h3>
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="peak-hours">
+                    <div class="hour-slot">
+                        <span class="hour">08:00 AM</span>
+                        <div class="hour-bar" style="width: 85%"></div>
+                        <span class="bookings">342</span>
+                    </div>
+                    <div class="hour-slot">
+                        <span class="hour">10:00 AM</span>
+                        <div class="hour-bar" style="width: 72%"></div>
+                        <span class="bookings">289</span>
+                    </div>
+                    <div class="hour-slot">
+                        <span class="hour">02:00 PM</span>
+                        <div class="hour-bar" style="width: 68%"></div>
+                        <span class="bookings">273</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <div class="analytics-header">
+                    <h3>Customer Satisfaction</h3>
+                    <i class="fas fa-smile"></i>
+                </div>
+                <div class="satisfaction-score">
+                    <div class="score-circle">
+                        <span class="score">4.7</span>
+                        <span class="score-max">/5.0</span>
+                    </div>
+                    <div class="satisfaction-details">
+                        <div class="satisfaction-item">
+                            <span class="rating">5★</span>
+                            <div class="rating-bar" style="width: 68%"></div>
+                            <span class="count">68%</span>
+                        </div>
+                        <div class="satisfaction-item">
+                            <span class="rating">4★</span>
+                            <div class="rating-bar" style="width: 22%"></div>
+                            <span class="count">22%</span>
+                        </div>
+                        <div class="satisfaction-item">
+                            <span class="rating">3★</span>
+                            <div class="rating-bar" style="width: 8%"></div>
+                            <span class="count">8%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `,
+
+    settings: `
+        <div class="page-header">
+            <div class="header-content">
+                <h2>System Settings</h2>
+                <p>Configure application settings and preferences</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary">
+                    <i class="fas fa-undo"></i>
+                    Reset
+                </button>
+                <button class="btn btn-primary">
+                    <i class="fas fa-save"></i>
+                    Save Changes
+                </button>
+            </div>
+        </div>
+
+        <div class="settings-grid">
+            <div class="settings-section">
+                <h3>General Settings</h3>
+                <div class="setting-item">
+                    <label>Company Name</label>
+                    <input type="text" value="Captain GO" class="setting-input">
+                </div>
+                <div class="setting-item">
+                    <label>Default Currency</label>
+                    <select class="setting-select">
+                        <option selected>MWK (Malawian Kwacha)</option>
+                        <option>USD (US Dollar)</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>Time Zone</label>
+                    <select class="setting-select">
+                        <option selected>Africa/Blantyre</option>
+                        <option>UTC</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Booking Settings</h3>
+                <div class="setting-item">
+                    <label>Advance Booking Days</label>
+                    <input type="number" value="30" class="setting-input">
+                </div>
+                <div class="setting-item">
+                    <label>Cancellation Window (hours)</label>
+                    <input type="number" value="24" class="setting-input">
+                </div>
+                <div class="setting-toggle">
+                    <label>Allow Online Payments</label>
+                    <div class="toggle-switch active">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Notifications</h3>
+                <div class="setting-toggle">
+                    <label>Email Notifications</label>
+                    <div class="toggle-switch active">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+                <div class="setting-toggle">
+                    <label>SMS Notifications</label>
+                    <div class="toggle-switch active">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+                <div class="setting-toggle">
+                    <label>Push Notifications</label>
+                    <div class="toggle-switch">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
     `
 };
 
